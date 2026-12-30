@@ -47,23 +47,34 @@ test('project filters, search, links and each accessible details dialog', async 
   await page.goto('/#projects');
   const cards = page.locator('.project:visible');
   await expect(cards).toHaveCount(6);
-  for (const [name, count] of [['Operations', 1], ['Platforms', 3], ['Commerce', 1], ['Data', 1], ['All', 6]]) {
+  for (const [name, count] of [['Operations', 1], ['Platforms', 2], ['Commerce', 2], ['Data', 1], ['All', 6]]) {
     await page.getByRole('button', { name, exact: true }).click();
     await expect(cards).toHaveCount(count);
   }
   const search = page.getByRole('searchbox');
   await search.fill('Laravel');
   await expect(cards).toHaveCount(4);
-  await search.fill('nothing matches');
+  await search.fill('electroayoub');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.getByRole('heading', { name: 'ElectroAyoub' })).toBeVisible();
+  await expect(cards.getByText('Designed preview')).toBeVisible();
+  await search.fill('LinkUp');
   await expect(page.getByText('No projects match your search.')).toBeVisible();
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  for (const project of ['PharmaFEFO', 'BDE Events', 'InService', 'LinkUp', 'Industria', 'EduSync']) {
+  for (const project of ['PharmaFEFO', 'BDE Events', 'InService', 'ElectroAyoub', 'Industria', 'EduSync']) {
     const open = page.getByRole('button', { name: `${project} details` });
     await open.click();
     const modal = page.getByRole('dialog', { name: project });
     await expect(modal).toBeVisible();
-    await expect(modal.getByRole('link', { name: `${project} on GitHub` })).toHaveAttribute('href', /^https:\/\/github\.com\/Hamadellah\//);
-    if (project === 'InService' || project === 'Industria') await expect(modal.getByRole('link', { name: `${project} live demo` })).toHaveAttribute('href', /^https:\/\//);
+    const source = modal.getByRole('link', { name: `${project} on GitHub` });
+    const demo = modal.getByRole('link', { name: `${project} live demo` });
+    if (project === 'ElectroAyoub') {
+      await expect(source).toHaveCount(0);
+      await expect(demo).toHaveAttribute('href', 'https://electroayoub.vercel.app/');
+    } else {
+      await expect(source).toHaveAttribute('href', /^https:\/\/github\.com\/Hamadellah\//);
+      if (project === 'InService' || project === 'Industria') await expect(demo).toHaveAttribute('href', /^https:\/\//);
+    }
     if (project === 'PharmaFEFO') await page.keyboard.press('Escape');
     else await modal.getByRole('button', { name: 'Close details' }).click();
     await expect(modal).not.toBeVisible();

@@ -149,7 +149,7 @@ function ProjectPreview({ project }) {
 function ProjectLinks({ project, includeDetails }) {
   return <div className="project-actions">
     {includeDetails}
-    <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`${project.name} on GitHub`}><Github size={16} /> GitHub <ArrowUpRight size={13} /></a>
+    {project.repo && <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`${project.name} on GitHub`}><Github size={16} /> GitHub <ArrowUpRight size={13} /></a>}
     {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`${project.name} live demo`}>Live Demo <ArrowUpRight size={13} /></a>}
   </div>;
 }
