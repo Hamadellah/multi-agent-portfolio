@@ -28,7 +28,7 @@ npm run preview
 
 ## Content and tests
 
-The original [repository](https://github.com/Hamadellah/othmaneportfolio) and [published portfolio](https://hamadellahothmane.vercel.app/) supplied the biography, portrait, education, and contact information. Project cards link to public source code or a live site where available. InService and Industria show screenshots of their public landing pages; other previews are labeled illustrations. EduSync is documented as a database schema. The source portfolio’s CV URL returned 404; no CV or unverified SportQuiz link is included.
+The original [repository](https://github.com/Hamadellah/othmaneportfolio) and [published portfolio](https://hamadellahothmane.vercel.app/) supplied the biography, portrait, education, and contact information. Project cards link to public source code or a live site where available. InService, ElectroAyoub, and Industria show screenshots of their public landing pages; other previews are labeled illustrations. EduSync is documented as a database schema. The source portfolio’s CV URL returned 404; no CV or unverified SportQuiz link is included.
 
 ```powershell
 npx playwright install chromium

@@ -57,7 +57,8 @@ test('project filters, search, links and each accessible details dialog', async 
   await search.fill('electroayoub');
   await expect(cards).toHaveCount(1);
   await expect(cards.getByRole('heading', { name: 'ElectroAyoub' })).toBeVisible();
-  await expect(cards.getByText('Designed preview')).toBeVisible();
+  await expect(cards.getByText('Live site screenshot')).toBeVisible();
+  await expect(cards.getByRole('img', { name: 'ElectroAyoub public landing page' })).toHaveAttribute('src', '/electroayoub.webp');
   await search.fill('LinkUp');
   await expect(page.getByText('No projects match your search.')).toBeVisible();
   await page.getByRole('button', { name: 'Clear filters' }).click();

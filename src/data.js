@@ -52,12 +52,11 @@ export const projects = [
     details: 'Clients can search services and manage requests. Technicians have a workspace for managing services, availability, and incoming requests. The public link opens the deployed frontend.',
   },
   {
-    name: 'ElectroAyoub', subtitle: 'Electronics e-commerce', category: 'Commerce', color: '#ffb891',
+    name: 'ElectroAyoub', subtitle: 'Electronics e-commerce', category: 'Commerce',
     stack: ['React', 'Laravel', 'MySQL', 'Tailwind CSS'], status: 'Live storefront',
-    demo: 'https://electroayoub.vercel.app/',
+    demo: 'https://electroayoub.vercel.app/', screenshot: '/electroayoub.webp',
     description: 'A Moroccan electronics storefront with guest checkout and order tracking.',
     details: 'The French-language storefront lists prices in Moroccan dirhams and lets shoppers order without an account or online payment. A Laravel REST API supports the storefront and an admin dashboard for managing products, inventory, and orders.',
-    preview: { label: 'Storefront / Catalog', rows: ['Electronics catalog', 'Guest checkout', 'Order tracking'], glyph: '↗' },
   },
   {
     name: 'Industria', subtitle: 'Industrial e-commerce', category: 'Commerce', color: '#9bb7ff',
